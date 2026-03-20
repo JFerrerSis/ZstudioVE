@@ -3,13 +3,13 @@ interface Props {
   title: string;
   href: string;
   colorClass?: string;
-  isPriority?: boolean; // Nueva prop para activar el pulso
+  isPriority?: boolean; 
 }
 
 const { 
   title, 
   href, 
-  colorClass = "bg-atelier-bone text-dark-text", 
+  colorClass = "bg-white text-zinc-950", 
   isPriority = false 
 } = Astro.props;
 ---
@@ -17,67 +17,60 @@ const {
 <a 
   href={href}
   target="_blank"
-  class={`link-atelier group relative flex items-center w-full p-4 mb-4 rounded-xl border-l-4 border-atelier-gold/30 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] backdrop-blur-sm transition-all duration-500 overflow-hidden ${colorClass} hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] hover:-translate-y-1 ${isPriority ? 'animate-subtle-pulse' : ''}`}
+  class={`
+    link-atelier group relative flex items-center w-full overflow-hidden transition-all duration-700 backdrop-blur-md
+    /* Layout Base (Mobile) */
+    px-5 py-3.5 mb-2.5 rounded-2xl border border-white/10
+    /* Layout Desktop */
+    md:px-7 md:py-4 md:mb-4 md:rounded-full
+    /* Efectos de Elevación Intensos */
+    shadow-[0_4px_15px_-5px_rgba(0,0,0,0.3)]
+    hover:shadow-[0_25px_50px_-10px_rgba(184,155,114,0.4)]
+    active:scale-[0.97] md:hover:-translate-y-1.5
+    ${colorClass} ${isPriority ? 'animate-subtle-pulse' : ''}
+  `}
 >
-  <div class="mr-4 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 relative z-10">
+  <div class="mr-4 opacity-60 md:opacity-40 group-hover:opacity-100 group-hover:scale-110 group-hover:text-atelier-gold-dark transition-all duration-700 relative z-10">
     <slot name="icon" />
   </div>
 
-  <span class="font-sans font-bold text-[10px] tracking-[0.3em] uppercase flex-1 relative z-10">
+  <span class="font-sans font-semibold text-[8.5px] md:text-[9.5px] tracking-[0.35em] md:tracking-[0.5em] uppercase flex-1 relative z-10 leading-none group-hover:text-atelier-gold-dark transition-colors duration-700">
     {title}
   </span>
 
-  <div class="opacity-0 group-hover:opacity-40 transition-all duration-500 -translate-x-2 group-hover:translate-x-0 relative z-10">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+  <div class="opacity-20 md:opacity-0 group-hover:opacity-60 group-hover:text-atelier-gold transition-all duration-700 -translate-x-2 md:-translate-x-4 group-hover:translate-x-0 relative z-10">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+    </svg>
   </div>
 
-  <div class="absolute inset-0 bg-linear-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-shimmer pointer-events-none"></div>
+  <div class="absolute inset-0 border-2 border-atelier-gold/40 rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
 
-  <div class="absolute inset-0 bg-atelier-gold/0 group-hover:bg-atelier-gold/5 transition-colors duration-700"></div>
+  <div class="absolute inset-0 bg-linear-to-r from-transparent via-atelier-gold/40 to-transparent -translate-x-full group-hover:animate-shimmer pointer-events-none"></div>
+
+  <div class="absolute inset-0 bg-atelier-gold/0 active:bg-atelier-gold/15 md:group-hover:bg-atelier-gold/8 transition-colors duration-500"></div>
 </a>
 
-<script>
-  // Efecto de onda (Ripple) al hacer clic
-  document.querySelectorAll('.link-atelier').forEach(button => {
-    button.addEventListener('click', function(e) {
-      const b = button as HTMLElement;
-      const rect = b.getBoundingClientRect();
-      const ripple = document.createElement('span');
-      
-      const x = (e as MouseEvent).clientX - rect.left;
-      const y = (e as MouseEvent).clientY - rect.top;
-      
-      ripple.style.left = `${x}px`;
-      ripple.style.top = `${y}px`;
-      ripple.classList.add('ripple-effect');
-      
-      b.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 600);
-    });
-  });
-</script>
-
 <style is:global>
-  /* Animación Shimmer mejorada */
+  /* Shimmer de Alta Costura: Más rápido y vibrante */
   @keyframes shimmer {
-    0% { transform: translateX(-100%) skewX(-15deg); }
-    100% { transform: translateX(200%) skewX(-15deg); }
+    0% { transform: translateX(-150%) skewX(-25deg); }
+    100% { transform: translateX(300%) skewX(-25deg); }
   }
   .group-hover\:animate-shimmer {
-    animation: shimmer 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation: shimmer 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
-  /* Pulso sutil para botones prioritarios (como WhatsApp) */
+  /* Glow de prioridad refinado */
   @keyframes subtle-pulse {
-    0% { box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
-    50% { box-shadow: 0 10px 40px -5px rgba(184, 155, 114, 0.2); transform: scale(1.01); }
-    100% { box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
+    0%, 100% { box-shadow: 0 4px 15px -5px rgba(0,0,0,0.3); }
+    50% { box-shadow: 0 0 25px 5px rgba(184, 155, 114, 0.3); }
   }
   .animate-subtle-pulse {
-    animation: subtle-pulse 3s infinite ease-in-out;
+    animation: subtle-pulse 4s infinite ease-in-out;
   }
 
-  /* Estilo del Ripple */
+  /* Ripple de "Seda" al tocar: Más vivo */
   .ripple-effect {
     position: absolute;
     width: 2px;
@@ -85,15 +78,12 @@ const {
     background: rgba(184, 155, 114, 0.4);
     border-radius: 50%;
     transform: scale(1);
-    animation: ripple-animation 0.6s ease-out;
+    animation: ripple-animation 0.8s ease-out;
     pointer-events: none;
     z-index: 0;
   }
 
   @keyframes ripple-animation {
-    to {
-      transform: scale(400);
-      opacity: 0;
-    }
+    to { transform: scale(600); opacity: 0; }
   }
 </style>
