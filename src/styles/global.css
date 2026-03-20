@@ -1,66 +1,79 @@
 @import "tailwindcss";
 
 @theme {
-  --color-neon-green: #00f5d4;
-  --color-neon-pink: #ff007f;
-  --color-neon-purple: #9d00ff;
-  --color-cyber-blue: #00d4ff;
-  /* Nuevo color de fondo menos profundo */
-  --color-midnight-base: #0a0b10; 
+  /* Definición de la paleta Atelier */
+  --color-wine-deep: #5C1010;
+  --color-wine-soft: #8B1A1A;
+  --color-atelier-bone: #F8F7F4;
+  --color-atelier-gold: #B89B72;
+  --color-dark-text: #1A1A1A;
+  --color-border-soft: #E5E1DA;
+
+  /* Tipografía Premium */
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", "Montserrat", sans-serif;
+
+  /* Animaciones lentas para el look de lujo */
+  --animate-fade-in-up: fade-in-up 1s ease-out forwards;
 }
 
-:root {
-  /* Un gris azulado extremadamente oscuro para que respire el diseño */
-  --bg-dark: #08090d;
+@layer base {
+  body {
+    /* Fondo crema/blanco seda usando las variables del tema */
+    background: radial-gradient(
+      circle at top, 
+      #FFFFFF 0%, 
+      var(--color-atelier-bone) 100%
+    );
+    background-attachment: fixed;
+    color: var(--color-dark-text);
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Textura de Lino/Papel */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Reset global para scroll y comportamiento móvil */
+  html, body {
+    background-color: var(--color-atelier-bone) !important;
+    overscroll-behavior-y: none;
+  }
 }
 
-body {
-  /* Fondo con degradado sutil para que no sea plano */
-  background: radial-gradient(
-    circle at center, 
-    #0f111a 0%, 
-    #07080c 100%
-  );
-  background-attachment: fixed;
-  color: white;
-  margin: 0;
-  overflow-x: hidden;
+@layer components {
+  /* Partículas: Motas de polvo doradas */
+  #particles-canvas, #tsparticles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background: radial-gradient(
+      circle at 50% -20%, 
+      rgba(184, 155, 114, 0.08) 0%, 
+      transparent 60%
+    );
+  }
 }
 
-/* Efecto de "Velo" de medianoche para dar textura */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
-  opacity: 0.03; /* Muy sutil, casi imperceptible */
-  pointer-events: none;
-  z-index: 0;
-}
-
-#particles-canvas, #tsparticles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-  /* Brillo suave detrás de las partículas */
-  background: radial-gradient(
-    circle at 50% -20%, 
-    rgba(0, 245, 212, 0.05) 0%, 
-    transparent 50%
-  );
-}
-
-/* Bloquea el rebote elástico en móviles y asegura el fondo negro */
-:global(html), :global(body) {
-  background-color: #08090d !important;
-  overscroll-behavior-y: none; /* Evita el efecto de "tiron" blanco arriba/abajo */
-}
-
-#cart-drawer {
-  /* Usar dvh (dynamic viewport height) para evitar el espacio blanco de la barra de direcciones */
-  height: 100dvh; 
+/* Keyframes para una entrada elegante */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
