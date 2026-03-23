@@ -1,95 +1,80 @@
 <div id="tsparticles"></div>
 
 <script>
-  import { tsParticles } from "tsparticles-engine";
-  import { loadSlim } from "tsparticles-slim";
-
   async function initParticles() {
-    // Evitamos duplicados en las transiciones
     const container = document.getElementById("tsparticles");
     if (!container || container.hasChildNodes()) return;
 
-    await loadSlim(tsParticles);
+    try {
+      // Importaciones dinámicas para evitar errores de optimización de Vite
+      const { tsParticles } = await import("tsparticles-engine");
+      const { loadSlim } = await import("tsparticles-slim");
 
-    await tsParticles.load("tsparticles", {
-      fullScreen: { enable: false },
-      fpsLimit: 60,
-      interactivity: {
-        events: {
-          onHover: {
-            enable: true,
-            mode: "grab",
+      await loadSlim(tsParticles);
+
+      await tsParticles.load("tsparticles", {
+        fullScreen: { enable: false },
+        fpsLimit: 60,
+        interactivity: {
+          events: {
+            onHover: { enable: true, mode: "grab" },
+            onClick: { enable: false },
           },
-          onClick: {
-            enable: false,
-          },
-        },
-        modes: {
-          grab: {
-            distance: 180,
-            links: { 
-              opacity: 0.3, 
-              color: "#00f5d4" 
+          modes: {
+            grab: {
+              distance: 180,
+              links: { opacity: 0.2, color: "#D4AF37" },
             },
           },
         },
-      },
-      particles: {
-        // Mezcla de colores: Cian neón y Azul profundo de medianoche
-        color: { 
-          value: ["#00f5d4", "#1e1b4b", "#312e81", "#ffffff"] 
-        },
-        links: {
-          color: "#00f5d4",
-          distance: 150,
-          enable: true,
-          opacity: 0.1, // Líneas muy tenues para que no ensucien la "noche"
-          width: 0.5,
-        },
-        move: {
-          enable: true,
-          speed: 0.5, // Movimiento lento, casi estático como el cielo
-          random: true,
-          straight: false,
-          outModes: { default: "out" },
-        },
-        number: {
-          value: 100, // Un poco más para simular densidad estelar
-          density: { enable: true, area: 800 },
-        },
-        opacity: { 
-          value: { min: 0.1, max: 0.6 },
-          random: true,
-          anim: {
+        particles: {
+          color: { value: ["#D4AF37", "#F9F6EE", "#FFD700", "#FFFFFF"] },
+          links: {
+            color: "#D4AF37",
+            distance: 100,
             enable: true,
-            speed: 1,
-            opacity_min: 0.1,
-            sync: false
-          }
+            opacity: 0.05, 
+            width: 0.5,
+          },
+          move: {
+            enable: true,
+            speed: 0.4, 
+            random: true,
+            outModes: { default: "bounce" },
+          },
+          number: {
+            value: 150, 
+            density: { enable: true, area: 800 },
+          },
+          opacity: { 
+            value: { min: 0.1, max: 0.5 },
+            random: true,
+            anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false }
+          },
+          shape: { type: "star" },
+          size: { value: { min: 0.5, max: 2.2 }, random: true },
         },
-        shape: { type: "circle" },
-        size: { 
-          value: { min: 0.5, max: 2.5 }, // Tamaños variados para profundidad
-          random: true 
-        },
-      },
-      detectRetina: true,
-    });
+        detectRetina: true,
+      });
+    } catch (error) {
+      console.error("Error al inicializar tsparticles:", error);
+    }
   }
 
+  // Escuchamos el evento de carga de página de Astro
   document.addEventListener('astro:page-load', initParticles);
 </script>
-
 <style>
   #tsparticles {
-    position: fixed;
+    position: fixed !important; /* Forzamos la posición */
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    /* Degradado de fondo para reforzar la sensación de medianoche */
-    background: radial-gradient(circle at center, #0a0a0f 0%, #000000 100%);
+    width: 100vw !important; /* Ocupar todo el ancho de pantalla */
+    height: 100vh !important; /* Ocupar todo el alto de pantalla */
+    z-index: -1; /* Detrás de los botones */
     pointer-events: none; 
+    background-color: #000; /* Fondo negro base */
+    background-image: radial-gradient(at 50% top, rgba(122, 0, 31, 0.6) 0%, transparent 80%);
+    display: block !important;
   }
 </style>

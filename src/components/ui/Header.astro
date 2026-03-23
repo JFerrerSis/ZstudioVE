@@ -7,40 +7,56 @@ interface Props {
 
 const { 
   title = "Z", 
-  subtitle = "Studio"
+  subtitle = "STUDIO"
 } = Astro.props;
 ---
 
-<header class="flex flex-col items-center text-center w-full relative pt-2 mb-2 overflow-visible">
+<header class="flex flex-col items-center text-center w-full relative pt-4 md:pt-2 mb-4 md:mb-4 shrink-0">
   
-  <div class="relative flex items-center justify-center group">
-    <div class="absolute inset-0 bg-atelier-gold/10 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity duration-1000"></div>
+  <div class="relative flex items-center justify-center group mb-4 md:mb-5 shrink-0">
+    <div class="absolute inset-0 bg-atelier-gold/20 rounded-full blur-2xl md:blur-[50px] opacity-40 group-hover:opacity-70 transition-all duration-1000 scale-110"></div>
     
-    <div class="relative w-24 h-24 md:w-28 md:h-28 rounded-full border border-white/10 bg-white z-10 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all duration-1000 overflow-hidden flex items-center justify-center">
+    <div class="relative w-24 h-24 md:w-32 md:h-32 rounded-full border border-white/20 bg-linear-to-b from-white/95 to-white/80 z-10 shadow-2xl transition-all duration-700 overflow-hidden flex items-center justify-center group-hover:border-atelier-gold/50">
+      
       <img 
         src="/images/logo-z-studio.png" 
         alt="Z Studio Logo" 
-        class="w-full h-full object-contain p-5 transition-all duration-1000 group-hover:scale-105"
+        class="w-full h-full object-contain p-4 md:p-5 transition-all duration-1000 group-hover:scale-105"
       />
+      
+      <div class="absolute inset-0 bg-linear-to-tr from-transparent via-white/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none"></div>
     </div>
   </div>
 
-  <div class="mt-5 flex flex-col items-center w-full">
-    <h1 class="text-2xl md:text-3xl font-light tracking-[0.3em] text-atelier-bone uppercase leading-tight">
-      {title}<span class="font-bold text-atelier-gold ml-1">{subtitle}</span>
+  <div class="flex flex-col items-center w-full px-4 shrink-0">
+    <h1 class="text-2xl md:text-2xl font-extralight tracking-[0.3em] md:tracking-[0.4em] text-atelier-bone uppercase leading-none">
+      {title}<span class="font-bold text-atelier-gold ml-2 drop-shadow-[0_0_10px_rgba(212,175,55,0.3)]">{subtitle}</span>
     </h1>
     
-    <div class="mt-2 flex flex-col items-center gap-1.5 w-full">
-        <p class="text-[9px] md:text-[10px] tracking-[0.2em] text-atelier-bone uppercase font-bold italic opacity-90 border-b border-atelier-gold/20 pb-1 px-4">
-          Atelier de Personalizados© Est. 2024
+    <div class="relative h-px w-12 md:w-20 bg-linear-to-r from-transparent via-atelier-gold/40 to-transparent my-3 md:my-4">
+        <div class="absolute inset-0 blur-[1px] bg-atelier-gold/20"></div>
+    </div>
+
+    <div class="flex flex-col items-center gap-2 md:gap-3 w-full">
+        <p class="text-[7px] md:text-[9px] tracking-[0.2em] md:tracking-[0.3em] text-atelier-bone/90 uppercase font-medium bg-white/5 px-4 py-1 rounded-full border border-white/10 backdrop-blur-sm">
+          Atelier de Personalizados <span class="text-atelier-gold/60 mx-1">•</span> <span class="font-bold text-atelier-gold">Est. 2024</span>
         </p>
         
-        <div class="flex items-center gap-2 text-[7px] md:text-[8px] tracking-[0.25em] text-atelier-bone/50 uppercase font-medium">
-          <span class="w-1 h-1 rounded-full bg-atelier-gold/40"></span>
-          Fabricantes textiles
-          <span class="opacity-30">—</span>
-          sublimados
-          <span class="w-1 h-1 rounded-full bg-atelier-gold/40"></span>
+        <div class="flex flex-row flex-wrap justify-center items-center gap-x-4 gap-y-1 text-[6px] md:text-[7px] tracking-[0.2em] text-atelier-bone/40 uppercase font-bold">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1 h-1 rounded-full bg-atelier-gold/30"></span>
+            <span>Fabricantes</span>
+          </div>
+          
+          <div class="flex items-center gap-1.5">
+            <span class="w-1 h-1 rounded-full bg-atelier-gold/30"></span>
+            <span>Sublimados</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span class="w-1 h-1 rounded-full bg-atelier-gold/30"></span>
+            <span>DTF Premium</span>
+          </div>
         </div>
     </div>
   </div>

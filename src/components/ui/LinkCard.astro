@@ -2,88 +2,95 @@
 interface Props {
   title: string;
   href: string;
-  colorClass?: string;
-  isPriority?: boolean; 
+  isPriority?: boolean;
+  isMap?: boolean;
 }
 
-const { 
-  title, 
-  href, 
-  colorClass = "bg-white text-zinc-950", 
-  isPriority = false 
-} = Astro.props;
+const { title, href, isPriority = false, isMap = false } = Astro.props;
+
+// Generamos un ID único para que si tienes varias tarjetas, no se confundan los scripts
+const uniqueId = Math.random().toString(36).substr(2, 9);
+const finalStyles = "bg-white/[0.03] border-white/10 text-atelier-bone shadow-[0_4px_12px_rgba(0,0,0,0.3)]";
 ---
 
-<a 
-  href={href}
-  target="_blank"
-  class={`
-    link-atelier group relative flex items-center w-full overflow-hidden transition-all duration-700 backdrop-blur-md
-    /* Layout Base (Mobile) */
-    px-5 py-3.5 mb-2.5 rounded-2xl border border-white/10
-    /* Layout Desktop */
-    md:px-7 md:py-4 md:mb-4 md:rounded-full
-    /* Efectos de Elevación Intensos */
-    shadow-[0_4px_15px_-5px_rgba(0,0,0,0.3)]
-    hover:shadow-[0_25px_50px_-10px_rgba(184,155,114,0.4)]
-    active:scale-[0.97] md:hover:-translate-y-1.5
-    ${colorClass} ${isPriority ? 'animate-subtle-pulse' : ''}
-  `}
->
-  <div class="mr-4 opacity-60 md:opacity-40 group-hover:opacity-100 group-hover:scale-110 group-hover:text-atelier-gold-dark transition-all duration-700 relative z-10">
-    <slot name="icon" />
-  </div>
+<div class="w-full flex flex-col mb-3">
+  <a 
+    href={isMap ? "#" : href}
+    target={isMap ? "_self" : "_blank"}
+    id={`trigger-${uniqueId}`}
+    class={`
+      group relative flex items-center w-full overflow-hidden transition-all duration-500 backdrop-blur-md
+      px-4 md:px-6 py-3.5 md:py-4 rounded-xl border
+      hover:scale-[1.01] hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer
+      ${finalStyles}
+      ${isPriority ? 'ring-1 ring-atelier-gold/20' : ''} 
+    `}
+  >
+    <div class="absolute inset-0 bg-atelier-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-  <span class="font-sans font-semibold text-[8.5px] md:text-[9.5px] tracking-[0.35em] md:tracking-[0.5em] uppercase flex-1 relative z-10 leading-none group-hover:text-atelier-gold-dark transition-colors duration-700">
-    {title}
-  </span>
+    <div class="mr-3 md:mr-4 transition-all duration-500 relative z-10 opacity-60 group-hover:opacity-100 group-hover:text-atelier-gold group-hover:scale-110 scale-90 md:scale-100">
+      <slot name="icon" />
+    </div>
 
-  <div class="opacity-20 md:opacity-0 group-hover:opacity-60 group-hover:text-atelier-gold transition-all duration-700 -translate-x-2 md:-translate-x-4 group-hover:translate-x-0 relative z-10">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-    </svg>
-  </div>
+    <span class="font-sans uppercase flex-1 relative z-10 leading-none transition-all duration-500 text-[10px] md:text-[11px] tracking-[0.3em] md:tracking-[0.5em] group-hover:text-white">
+      {title}
+    </span>
 
-  <div class="absolute inset-0 border-2 border-atelier-gold/40 rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+    <div id={`arrow-${uniqueId}`} class="transition-all duration-500 relative z-10 opacity-20 group-hover:opacity-100 group-hover:translate-x-1 group-hover:text-atelier-gold">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+      </svg>
+    </div>
+  </a>
 
-  <div class="absolute inset-0 bg-linear-to-r from-transparent via-atelier-gold/40 to-transparent -translate-x-full group-hover:animate-shimmer pointer-events-none"></div>
+  {isMap && (
+    <div id={`container-${uniqueId}`} style="max-height: 0px;" class="max-h-0 overflow-hidden transition-all duration-700 ease-in-out">
+      <div class="p-2 mt-2 bg-white/5 border border-white/10 rounded-xl backdrop-blur-md">
+        <iframe 
+          src={href} 
+          width="100%" 
+          height="250" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          class="rounded-lg grayscale invert opacity-80"
+        ></iframe>
+      </div>
+    </div>
+  )}
+</div>
 
-  <div class="absolute inset-0 bg-atelier-gold/0 active:bg-atelier-gold/15 md:group-hover:bg-atelier-gold/8 transition-colors duration-500"></div>
-</a>
+<script is:inline define:vars={{ uniqueId }}>
+  // Usamos define:vars para pasar el ID único al script
+  const trigger = document.getElementById(`trigger-${uniqueId}`);
+  const container = document.getElementById(`container-${uniqueId}`);
+  const arrow = document.getElementById(`arrow-${uniqueId}`);
 
-<style is:global>
-  /* Shimmer de Alta Costura: Más rápido y vibrante */
+  if (trigger && container) {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      
+      // Verificamos si está cerrado (usando 0px como base)
+      const isClosed = container.style.maxHeight === '0px' || container.style.maxHeight === '';
+      
+      if (isClosed) {
+        container.style.maxHeight = '350px'; // Un valor mayor al alto del iframe
+        arrow.style.transform = 'rotate(90deg)';
+        arrow.style.opacity = '1';
+      } else {
+        container.style.maxHeight = '0px';
+        arrow.style.transform = 'rotate(0deg)';
+        arrow.style.opacity = '0.2';
+      }
+    });
+  }
+</script>
+
+<style>
   @keyframes shimmer {
-    0% { transform: translateX(-150%) skewX(-25deg); }
-    100% { transform: translateX(300%) skewX(-25deg); }
+    100% { transform: translateX(100%); }
   }
-  .group-hover\:animate-shimmer {
-    animation: shimmer 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  }
-
-  /* Glow de prioridad refinado */
-  @keyframes subtle-pulse {
-    0%, 100% { box-shadow: 0 4px 15px -5px rgba(0,0,0,0.3); }
-    50% { box-shadow: 0 0 25px 5px rgba(184, 155, 114, 0.3); }
-  }
-  .animate-subtle-pulse {
-    animation: subtle-pulse 4s infinite ease-in-out;
-  }
-
-  /* Ripple de "Seda" al tocar: Más vivo */
-  .ripple-effect {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: rgba(184, 155, 114, 0.4);
-    border-radius: 50%;
-    transform: scale(1);
-    animation: ripple-animation 0.8s ease-out;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  @keyframes ripple-animation {
-    to { transform: scale(600); opacity: 0; }
+  .group-hover\:animate-shimmer-fast {
+    animation: shimmer 2s infinite linear;
   }
 </style>
